@@ -13,7 +13,6 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/client-go/kubernetes"
-	"k8s.io/utils/pointer"
 	"k8s.io/utils/ptr"
 
 	elbv2types "github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/types"
@@ -364,7 +363,7 @@ func getForwardActionString(r *v1alpha1.Rollout, ports []int32, desiredWeight in
 			targetGroups = append(targetGroups, ingressutil.ALBTargetGroup{
 				ServiceName: dest.ServiceName,
 				ServicePort: strconv.Itoa(int(port)),
-				Weight:      pointer.Int64Ptr(int64(dest.Weight)),
+				Weight:      ptr.To[int64](int64(dest.Weight)),
 			})
 		}
 		stableWeight -= dest.Weight
@@ -375,7 +374,7 @@ func getForwardActionString(r *v1alpha1.Rollout, ports []int32, desiredWeight in
 		targetGroups = append(targetGroups, ingressutil.ALBTargetGroup{
 			ServiceName: stableService,
 			ServicePort: strconv.Itoa(int(port)),
-			Weight:      pointer.Int64Ptr(int64(stableWeight)),
+			Weight:      ptr.To[int64](int64(stableWeight)),
 		})
 	}
 
