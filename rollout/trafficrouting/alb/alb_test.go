@@ -25,6 +25,7 @@ import (
 
 	"github.com/argoproj/argo-rollouts/pkg/apis/rollouts/v1alpha1"
 	"github.com/argoproj/argo-rollouts/utils/aws"
+	"github.com/argoproj/argo-rollouts/utils/defaults"
 	ingressutil "github.com/argoproj/argo-rollouts/utils/ingress"
 	jsonutil "github.com/argoproj/argo-rollouts/utils/json"
 	"github.com/argoproj/argo-rollouts/utils/record"
@@ -1005,7 +1006,7 @@ func TestVerifyWeight(t *testing.T) {
 				},
 				Weight: ptr.To[int32](10),
 				Tags: map[string]string{
-					ALB_TAG_KEY_RESOURCE_ID: "default/ingress-canary-svc:443",
+					defaults.GetalbTagKeyResourceID(): "default/ingress-canary-svc:443",
 				},
 			},
 			{
@@ -1016,7 +1017,7 @@ func TestVerifyWeight(t *testing.T) {
 				},
 				Weight: ptr.To[int32](11),
 				Tags: map[string]string{
-					ALB_TAG_KEY_RESOURCE_ID: "default/ingress-stable-svc:443",
+					defaults.GetalbTagKeyResourceID(): "default/ingress-stable-svc:443",
 				},
 			},
 		}
@@ -1595,7 +1596,7 @@ func makeTargetGroup(name string, port int32, weight int32, lbResourceId string)
 		},
 		Weight: ptr.To[int32](tgWeight),
 		Tags: map[string]string{
-			aws.AWSLoadBalancerV2TagKeyResourceID: lbResourceId,
+			defaults.GetalbTagKeyResourceID(): lbResourceId,
 		},
 	}
 }
